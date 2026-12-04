@@ -1,9 +1,27 @@
+<div align="center">
+
 # AAGUIDs
 
-Look up display names and optional light and dark icons for passkey providers
-and FIDO2 security keys by AAGUID (Authenticator Attestation Global Unique
-Identifier). Lookups are case-insensitive, work offline, and return
-`ErrNotFound` when display metadata is unavailable.
+[![Go Reference](https://pkg.go.dev/badge/github.com/sumup/aaguids-go.svg)](https://pkg.go.dev/github.com/sumup/aaguids-go)
+[![CI Status](https://github.com/sumup/aaguids-go/actions/workflows/ci.yml/badge.svg)](https://github.com/sumup/aaguids-go/actions/workflows/ci.yml)
+[![License](https://img.shields.io/github/license/sumup/aaguids-go)](./LICENSE)
+
+</div>
+
+Show users which passkey provider or FIDO2 security key they registered.
+Given an AAGUID from a WebAuthn registration, the library returns a display name
+and, when available, icons for light and dark backgrounds.
+
+The library ships with a snapshot of FIDO and community display data. Lookups
+work offline.
+
+## Usage
+
+Requires Go 1.25 or later.
+
+```sh
+go get github.com/sumup/aaguids-go
+```
 
 ```go
 package main
@@ -24,25 +42,14 @@ func main() {
 }
 ```
 
-Use these names and icons in passkey management screens. Keep a generic label
-for unknown or zeroed AAGUIDs. For attestation or authenticator policy, use the
-current signed [FIDO Metadata Service (MDS) BLOB](https://fidoalliance.org/metadata/).
+Lookups are case-insensitive. If `GetMetadata` returns `ErrNotFound`, use a
+generic label such as “Passkey”. This also covers an all-zero AAGUID.
+`IconLight` and `IconDark` are data URIs when available and empty strings
+otherwise.
 
-## Refreshing the registry
+Use the display data in passkey management screens. For attestation or
+authenticator policy, use the [signed FIDO Metadata Service feed](https://fidoalliance.org/metadata/).
 
-Run `go generate ./...` from the repository root with Go 1.25 or newer, then
-run `go test ./...`. Commit the regenerated `aaguids.json` with the source
-changes.
+## Contributing
 
-The generator uses published display metadata from the
-[FIDO Convenience Metadata Service](https://c-mds.fidoalliance.org/). A pinned
-snapshot of the [community AAGUID list](https://github.com/passkeydeveloper/passkey-authenticator-aaguids)
-supplies fallback names and icons, including for authenticator models that have
-yet to migrate to FIDO. The pin keeps refreshes working after the community
-endpoints start returning empty results on January 6, 2027.
-
-To regenerate from saved downloads, run
-`go run ./cmd -fido-json convenience-metadata.json -community-json combined_aaguid.json`.
-
-The registry covers published, named AAGUIDs from those sources. Providers can
-omit or zero the AAGUID, and published registries can have gaps.
+See [CONTRIBUTING.md](./CONTRIBUTING.md) to refresh the registry and run the checks.
