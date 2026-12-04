@@ -4,6 +4,10 @@ import (
 	_ "embed"
 )
 
+// RawMetadata is the decoded FIDO MDS snapshot bundled with earlier releases.
+//
+// Deprecated: Fetch and verify the current MDS BLOB for attestation.
+//
 //go:embed raw.json
 var RawMetadata []byte
 
