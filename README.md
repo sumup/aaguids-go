@@ -27,7 +27,6 @@ func main() {
 Use these names and icons in passkey management screens. Keep a generic label
 for unknown or zeroed AAGUIDs. For attestation or authenticator policy, use the
 current signed [FIDO Metadata Service (MDS) BLOB](https://fidoalliance.org/metadata/).
-The legacy `RawMetadata` value exposes a historical decoded snapshot.
 
 ## Refreshing the registry
 
